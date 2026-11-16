@@ -111,7 +111,7 @@ did-demo-server
     └── demo
         ├── gradle
         ├── libs
-            └── did-crypto-sdk-server-2.0.0.jar
+            └── did-crypto-sdk-server-3.0.0.jar
         └── src
         └── build.gradle
         └── README.md
@@ -151,7 +151,7 @@ Libraries used in this project are organized into two main categories:
 
 1. **Open DID Libraries**: These libraries are developed by the Open DID project and are available in the [libs folder](source/did-demo-server/libs). They include:
 
-   - `did-crypto-sdk-server-2.0.0.jar`
+   - `did-crypto-sdk-server-3.0.0.jar`
 
 2. **Third-Party Libraries**: These libraries are open-source dependencies managed via the [build.gradle](source/did-demo-server/build.gradle) file. For a detailed list of third-party libraries and their licenses, please refer to the [dependencies-license.md](dependencies-license.md) file.
 

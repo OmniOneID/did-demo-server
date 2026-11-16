@@ -156,7 +156,7 @@ did-demo-server
         ├── build.gradle
         ├── gradle
         ├── libs
-        │   └── did-crypto-sdk-server-2.0.0.jar
+        │   └── did-crypto-sdk-server-3.0.0.jar
         └── src
 ```
 
