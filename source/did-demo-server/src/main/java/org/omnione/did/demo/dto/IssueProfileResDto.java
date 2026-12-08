@@ -16,11 +16,11 @@
 
 package org.omnione.did.demo.dto;
 
-import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 /**
- * DTO for saving VC information.
+ * DTO for the Issuer issue-profile response.
+ * Matches the GetIssueProfileResDto structure returned by GET /issuer/admin/v1/issue-profiles/by-vc-schema.
  */
 @Getter
 @Setter
@@ -28,13 +28,20 @@ import lombok.*;
 @AllArgsConstructor
 @ToString
 @Builder
-public class SaveVcInfoReqDto {
-    private String birthdate;
-    private String address;
-    private String licenseNum;
-    private String issueDate;
-    @NotNull(message = "did cannot be null")
-    private String did;
-    private String userName;
+public class IssueProfileResDto {
+    private String vcSchemaName;
+    private IssueProfileData issueProfile;
 
+    public String getUserQueryType() {
+        if (issueProfile == null) return null;
+        return issueProfile.getUserQueryType();
+    }
+
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @ToString
+    public static class IssueProfileData {
+        private String userQueryType;
+    }
 }

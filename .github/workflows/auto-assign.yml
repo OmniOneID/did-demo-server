@@ -17,7 +17,7 @@ jobs:
         with:
           script: |
             const author = context.payload.pull_request.user.login;
-            let reviewers = ['jinhwankim6557', 'gw-nam', 'yoongyu-lee'];
+            let reviewers = ['jinhwankim6557', 'gw-nam', 'k3255', 'shlee1223'];
             
             if (reviewers.includes(author)) {
               if(reviewers.length === 1)
@@ -37,7 +37,7 @@ jobs:
         uses: actions/github-script@v6
         with:
           script: |
-            const assignees = ['mikyung-lee', 'jinhwankim6557']; // assignees
+            const assignees = ['mikyung-lee', 'jinhwankim6557', 'gw-nam', 'k3255', 'shlee1223']; // assignees
             
             await github.rest.issues.addAssignees({
               owner: context.repo.owner,
