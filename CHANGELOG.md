@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] (v3.0.0)
+## [Released] (v3.0.0)
 
 ### 🚀 New Features
 - OID4VC issuance tab (OID4VCI credential offer QR code and Tx Code)
@@ -9,6 +9,8 @@
 
 ### 🔧 Changes
 - Server version 3.0.0 (`did-demo-server-3.0.0.jar`)
+- User information and VC information are saved separately (`/demo/api/save-vc-info`)
+- Replaced the demo videos with the OpenDID 3.0 scenarios and described the settings file path in the installation guide
 
 ### 🐛 Bug Fixes
 - The OID4VC screens no longer say '4-digit Tx Code'. The Issuer issues a 6-digit Tx Code.
