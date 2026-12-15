@@ -22,6 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.omnione.did.demo.dto.*;
 import org.omnione.did.demo.service.DemoService;
 import org.springframework.web.bind.annotation.*;
+import java.util.Map;
 import java.io.IOException;
 
 
@@ -35,21 +36,10 @@ import java.io.IOException;
 public class DemoDataController {
     private final DemoService demoService;
 
-    @RequestMapping(value = "/api/vp-offer-refresh-call", method = RequestMethod.POST)
-    @ResponseBody
-    public VpResultDto vpOfferRefresh() throws IOException, WriterException {
-        return demoService.vpOfferRefresh();
-    }
-
     @RequestMapping(value = "/api/vc-offer-refresh-call", method = RequestMethod.POST)
     @ResponseBody
-    public VcResultDto vcOfferRefresh() throws IOException, WriterException {
-        return demoService.vcOfferRefresh();
-    }
-    @RequestMapping(value = "/api/vc-offer-submit", method = RequestMethod.POST)
-    @ResponseBody
-    public RequestVcSubmitResDto vcOfferSubmit(@RequestBody RequestVcSubmitReqDto requestVcSubmitReqDto) {
-        return demoService.vcOfferSubmit(requestVcSubmitReqDto);
+    public VcResultDto vcOfferRefresh(@RequestBody RequestVcOfferReqDto requestVcOfferReqDto) throws IOException, WriterException {
+        return demoService.vcOfferRefresh(requestVcOfferReqDto);
     }
     @RequestMapping(value = "/api/vc-offer-push", method = RequestMethod.POST)
     @ResponseBody
@@ -69,10 +59,9 @@ public class DemoDataController {
         return demoService.saveUserInfo(saveUserInfoReqDto);
     }
 
-    @RequestMapping(value = "/api/save-vc-info", method = RequestMethod.POST)
-    @ResponseBody
-    public SaveUserInfoResDto saveVcInfo(@RequestBody SaveVcInfoReqDto saveVcInfoReqDto){
-        return demoService.saveVcInfo(saveVcInfoReqDto);
+    @PostMapping("/api/save-vc-info")
+    public void saveVcInfo(@RequestBody SaveUserInfoReqDto request) {
+        demoService.saveVcInfo(request);
     }
 
     @RequestMapping(value = "/api/issue-vc-result", method = RequestMethod.POST)
@@ -110,7 +99,23 @@ public class DemoDataController {
         return demoService.getCredentialSchema(credentialSchemaId);
     }
 
+    @GetMapping("/api/user-query-type")
+    @ResponseBody
+    public Map<String, String> getUserQueryType(@RequestParam String vcSchemaId) {
+        String type = demoService.getUserQueryType(vcSchemaId);
+        return Map.of("userQueryType", type);
+    }
 
+    @RequestMapping(value = "/api/initiate-verification", method = RequestMethod.POST)
+    @ResponseBody
+    public VpResultDto initiateVerification(@RequestBody java.util.Map<String, String> body) throws IOException, com.google.zxing.WriterException {
+        String policyId = body.get("policyId");
+        return demoService.initiateVerification(policyId);
+    }
 
-
+    @RequestMapping(value = "/api/verification-status/{sessionId}", method = RequestMethod.GET)
+    @ResponseBody
+    public StatusResponseDto getVerificationStatus(@PathVariable("sessionId") String sessionId) {
+        return demoService.getVerificationStatus(sessionId);
+    }
 }
